@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="./ds-base.js"></script>
+<style>
+html,body{margin:0;background:#f9fafb}
+a{color:#6135f2;text-decoration:none}
+a:hover{color:#4a1fd6;text-decoration:underline}
+</style>
+</helmet>
+
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#6135f2"/><rect x="30" y="30" width="40" height="28" rx="6" fill="none" stroke="#ffffff" stroke-width="4"/><path d="M38 44l6 6 12-14" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="34" y="64" width="32" height="5" rx="2.5" fill="#ffffff"/></svg></template>
+
+<sc-if value="{{ isLogin }}" hint-placeholder-val="{{ true }}">
+<div data-screen-label="Login" style="display:flex;min-height:100vh;font-family:var(--tds-font-ui);background:#ffffff">
+  <div style="display:flex;flex-direction:column;justify-content:space-between;width:44%;min-width:420px;padding:48px;background:#6135f2;box-sizing:border-box">
+    <img src="_ds/tds/assets/marca-tecnom.png" alt="tecnom" style="width:132px;filter:brightness(0) invert(1)">
+    <div style="display:flex;flex-direction:column;gap:16px;max-width:34ch">
+      <span style="font-family:var(--tds-font-display);font-weight:500;font-size:40px;line-height:48px;color:#ffffff;text-wrap:pretty">Portal de capacitaciones internas</span>
+      <span style="font-size:18px;line-height:28px;color:#eae8ff;text-wrap:pretty">Toda la información que necesitás conocer, en un solo lugar.</span>
+    </div>
+    <span style="font-size:13px;line-height:20px;color:#c9c0ff">People Success · Tecnom S.A.</span>
+  </div>
+  <div style="display:flex;flex-grow:1;align-items:center;justify-content:center;padding:48px;box-sizing:border-box">
+    <div style="display:flex;flex-direction:column;gap:24px;width:380px">
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <span style="font-family:var(--tds-font-display);font-weight:500;font-size:24px;line-height:32px;color:#1b1b1b">Iniciá sesión</span>
+        <span style="font-size:14px;line-height:21px;color:#64748b;text-wrap:pretty">Accedé con tu cuenta corporativa de Google. No hace falta crear usuario ni contraseña nueva.</span>
+      </div>
+      <button onClick="{{ login }}" style="display:flex;align-items:center;justify-content:center;gap:12px;height:52px;padding:0 20px;border:none;border-radius:100px;background:#6135f2;color:#ffffff;font-family:var(--tds-font-ui);font-weight:700;font-size:14px;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,0.05);transition:background 100ms cubic-bezier(0.4,0,0.2,1)" style-hover="background:#5227d9">
+        <span style="font-family:var(--tds-font-icon-brands);font-weight:400;font-size:18px;line-height:1">&#xf1a0;</span>
+        <span>Continuar con Google</span>
+      </button>
+      <div style="display:flex;align-items:flex-start;gap:10px;padding:12px;border-radius:6px;background:#f7f7f8">
+        <span style="font-family:var(--tds-font-icon);font-weight:400;font-size:16px;line-height:21px;color:#8c8c94">&#xf023;</span>
+        <span style="font-size:13px;line-height:20px;color:#595961;text-wrap:pretty">El acceso está restringido al dominio <strong style="font-weight:600">@tecnom.com.ar</strong>. Si tu cuenta no pertenece al dominio, escribinos a people@tecnom.com.ar.</span>
+      </div>
+      <div style="display:flex;align-items:flex-start;gap:10px;padding:12px;border-radius:6px;background:#f7f7f8">
+        <span style="font-family:var(--tds-font-icon);font-weight:400;font-size:16px;line-height:21px;color:#8c8c94">&#xf0c0;</span>
+        <span style="font-size:13px;line-height:20px;color:#595961;text-wrap:pretty">Tu rol no se configura: sale del organigrama de Factorial. Si tenés personas a cargo, ves además tu equipo; el panel de administración es solo para People Success.</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <span style="font-size:11px;line-height:16px;color:#bab8c1">Solo para la demo — elegí con qué cuenta entrar</span>
+        <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Select" size="small" value="{{ userName }}" options="{{ userOptions }}" on-change="{{ setUser }}" hint-size="100%,30px"></x-import>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="flex-grow:1;height:1px;background:#e0e0e5"></div>
+        <span style="font-size:12px;line-height:16px;color:#8c8c94">o</span>
+        <div style="flex-grow:1;height:1px;background:#e0e0e5"></div>
+      </div>
+      <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Button" kind="text" type="default" size="medium" full-width="{{ true }}" leading-icon="circle-question" on-click="{{ login }}" hint-size="100%,41px">Entrar con legajo y apellido</x-import>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isApp }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;min-height:100vh;background:#f9fafb;font-family:var(--tds-font-ui)">
+  <nav style="display:flex;flex-direction:column;gap:4px;width:240px;padding:12px;background:#ffffff;border-right:1px solid #e0e0e5;box-sizing:border-box;flex-shrink:0">
+    <div style="display:flex;align-items:center;gap:10px;height:48px;padding:0 8px;margin-bottom:12px">
+      <img src="_ds/tds/assets/marca-tecnom.png" alt="tecnom" style="width:84px">
+      <span style="font-size:12px;line-height:16px;color:#8c8c94">Capacitaciones</span>
+    </div>
+    <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="4">
+      <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.ItemSidebar" icon="{{ n.icon }}" label="{{ n.label }}" state="{{ n.state }}" expanded="{{ true }}" on-click="{{ n.go }}" hint-size="100%,48px"></x-import>
+    </sc-for>
+    <div style="flex-grow:1"></div>
+    <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.ItemSidebar" icon="right-from-bracket" label="Salir" expanded="{{ true }}" on-click="{{ logout }}" hint-size="100%,48px"></x-import>
+  </nav>
+
+  <div style="display:flex;flex-direction:column;flex-grow:1;min-width:0">
+    <header style="display:flex;align-items:center;justify-content:space-between;gap:24px;height:64px;padding:12px 24px;background:#ffffff;box-shadow:0 1px 3px rgba(0,0,0,0.1),0 1px 2px -1px rgba(0,0,0,0.1);box-sizing:border-box;flex-shrink:0">
+      <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
+        <span style="font-size:12px;line-height:16px;color:#8c8c94">{{ crumb }}</span>
+        <span style="font-family:var(--tds-font-display);font-weight:500;font-size:20px;line-height:28px;color:#000000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ pageTitle }}</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;flex-shrink:0">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="font-size:12px;line-height:16px;color:#8c8c94">Usuario (demo)</span>
+          <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Select" size="small" value="{{ userName }}" options="{{ userOptions }}" on-change="{{ setUser }}" hint-size="210px,30px"></x-import>
+        </div>
+        <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.IconButton" icon="bell" kind="standart" badge="2" label="Alertas" hint-size="41px,41px"></x-import>
+        <div style="display:flex;align-items:center;gap:10px;padding-left:12px;border-left:1px solid #ebe9f0">
+          <div style="display:flex;flex-direction:column;align-items:flex-end">
+            <span style="font-size:13px;line-height:18px;font-weight:600;color:#1e293b">{{ userName }}</span>
+            <span style="font-size:11px;line-height:14px;color:#8c8c94">{{ userPuesto }} · {{ role }}</span>
+          </div>
+          <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Avatar" initials="{{ userInitials }}" size="sm" hint-size="32px,32px"></x-import>
+        </div>
+      </div>
+    </header>
+
+    <main style="flex-grow:1;padding:24px;display:flex;flex-direction:column;gap:24px;box-sizing:border-box">
+
+      <sc-if value="{{ isCatalogo }}" hint-placeholder-val="{{ true }}">
+      <div data-screen-label="Catálogo" style="display:flex;flex-direction:column;gap:24px">
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap">
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <span style="font-family:var(--tds-font-display);font-weight:500;font-size:24px;line-height:32px;color:#1b1b1b">Catálogo de capacitaciones</span>
+            <span style="font-size:14px;line-height:21px;color:#64748b">8 capacitaciones activas · podés tomar cualquier curso opcional cuando quieras</span>
+          </div>
+          <div style="display:flex;align-items:flex-end;gap:8px">
+            <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.InputText" size="small" placeholder="Buscar capacitación" leading-icon="magnifying-glass" style="width:220px" hint-size="220px,30px"></x-import>
+            <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Select" size="small" placeholder="Área de conocimiento" value="{{ filtroCat }}" options="{{ catOptions }}" on-change="{{ setFiltroCat }}" style="width:210px" hint-size="210px,30px"></x-import>
+            <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Select" size="small" placeholder="Estado" options="{{ estadoOptions }}" style="width:150px" hint-size="150px,30px"></x-import>
+          </div>
+        </div>
+
+        <sc-if value="{{ hayObligatorios }}" hint-placeholder-val="{{ true }}">
+        <section style="display:flex;flex-direction:column;gap:12px;padding:20px;border-radius:12px;background:#ffffff;box-shadow:inset 0 0 0 1px #ffd9de,0 1px 3px rgba(0,0,0,0.06);box-sizing:border-box">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:16px">
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font-family:var(--tds-font-icon);font-weight:900;font-size:20px;line-height:1;color:#ed113b">&#xf06a;</span>
+              <span style="font-family:var(--tds-font-display);font-weight:500;font-size:18px;line-height:24px;color:#1b1b1b">Tus obligatorios pendientes</span>
+              <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Badge" value="2" size="large" type="error" hint-size="16px,16px"></x-import>
+            </div>
+            <span style="font-size:13px;line-height:20px;color:#64748b">Si vence la fecha límite, se avisa a tu líder y a People Success.</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px">
+            <sc-for list="{{ obligatorios }}" as="c" hint-placeholder-count="2">
+              <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Card" kind="outlined" interactive="{{ true }}" on-click="{{ c.open }}" style="height:100%" hint-size="100%,200px">
+                <div style="display:flex;flex-direction:column;gap:12px;padding:8px;height:100%;box-sizing:border-box">
+                  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px">
+                    <span style="font-family:var(--tds-font-display);font-weight:500;font-size:16px;line-height:22px;color:#1b1b1b;text-wrap:pretty">{{ c.nombre }}</span>
+                    <span style="font-family:var(--tds-font-icon);font-weight:400;font-size:16px;line-height:22px;color:#8c8c94">&#xf054;</span>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:12px">
+                    <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Chip" type="secondary" kind="soft" leading-icon="tag" hint-size="auto,20px">{{ c.cat }}</x-import>
+                    <span style="font-size:12px;line-height:16px;color:#64748b">{{ c.duracion }}</span>
+                  </div>
+                  <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Chip" type="{{ c.chipType }}" kind="soft" leading-icon="{{ c.chipIcon }}" hint-size="auto,20px">{{ c.estado }}</x-import>
+                  <div style="display:flex;flex-direction:column;gap:6px">
+                    <div style="display:flex;justify-content:space-between">
+                      <span style="font-size:11px;line-height:14px;color:#8c8c94">Avance</span>
+                      <span style="font-size:11px;line-height:14px;color:#595961">{{ c.pct }}</span>
+                    </div>
+                    <div style="height:6px;border-radius:100px;background:#ebe9f0;overflow:hidden">
+                      <div style="width:{{ c.pct }};height:6px;border-radius:100px;background:#6135f2"></div>
+                    </div>
+                  </div>
+                  <div style="flex-grow:1"></div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+                    <span style="font-size:12px;line-height:16px;color:#ed113b;font-weight:600">Vence {{ c.vence }}</span>
+                    <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Button" size="small" kind="filled" type="primary" on-click="{{ c.open }}" hint-size="auto,30px">{{ c.cta }}</x-import>
+                  </div>
+                </div>
+              </x-import>
+            </sc-for>
+          </div>
+        </section>
+        </sc-if>
+
+        <section style="display:flex;flex-direction:column;gap:16px">
+          <div style="display:flex;align-items:center;gap:10px">
+            <span style="font-family:var(--tds-font-display);font-weight:500;font-size:18px;line-height:24px;color:#1b1b1b">Todo el catálogo</span>
+            <span style="font-size:13px;line-height:20px;color:#8c8c94">{{ catalogoResumen }}</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px">
+            <sc-for list="{{ catalogo }}" as="c" hint-placeholder-count="6">
+              <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Card" kind="elevated" interactive="{{ true }}" on-click="{{ c.open }}" style="height:100%" hint-size="100%,170px">
+                <div style="display:flex;flex-direction:column;gap:12px;padding:8px;height:100%;box-sizing:border-box">
+                  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px">
+                    <span style="font-family:var(--tds-font-display);font-weight:500;font-size:16px;line-height:22px;color:#1b1b1b;text-wrap:pretty">{{ c.nombre }}</span>
+                    <span style="font-family:var(--tds-font-icon);font-weight:400;font-size:18px;line-height:22px;color:#bab8c1">{{ c.glyph }}</span>
+                  </div>
+                  <span style="font-size:13px;line-height:20px;color:#64748b;text-wrap:pretty">{{ c.resumen }}</span>
+                  <div style="flex-grow:1"></div>
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                    <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Chip" type="secondary" kind="soft" leading-icon="tag" hint-size="auto,20px">{{ c.cat }}</x-import>
+                    <span style="font-size:12px;line-height:16px;color:#64748b">{{ c.duracion }}</span>
+                  </div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+                    <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Chip" type="{{ c.chipType }}" kind="soft" leading-icon="{{ c.chipIcon }}" hint-size="auto,20px">{{ c.estado }}</x-import>
+                    <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Button" size="small" kind="text" type="primary" trailing-icon="chevron-right" on-click="{{ c.open }}" hint-size="auto,30px">{{ c.cta }}</x-import>
+                  </div>
+                </div>
+              </x-import>
+            </sc-for>
+          </div>
+        </section>
+
+        <section style="display:flex;flex-direction:column;gap:16px;padding:20px;border-radius:12px;background:#ffffff;box-shadow:inset 0 0 0 1px #e0e0e5;box-sizing:border-box">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+            <div style="display:flex;flex-direction:column;gap:2px">
+              <span style="font-family:var(--tds-font-display);font-weight:500;font-size:18px;line-height:24px;color:#1b1b1b">¿Falta una capacitación que necesitás?</span>
+              <span style="font-size:12px;line-height:18px;color:#8c8c94">Pedila acá. People Success la evalúa y te responde; si ya existe alguien que sepa del tema, se arma con esa persona.</span>
+            </div>
+            <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Button" kind="{{ solicitudBtnKind }}" type="primary" size="small" leading-icon="{{ solicitudBtnIcon }}" on-click="{{ toggleSolicitud }}" hint-size="auto,30px">{{ solicitudBtnLabel }}</x-import>
+          </div>
+          <sc-if value="{{ solicitudAbierta }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;flex-direction:column;gap:16px">
+              <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.InputTextArea" label="Qué necesidad de formación tenés" required="{{ true }}" rows="{{ 2 }}" placeholder="Qué no sabés hacer hoy y necesitás para tu trabajo" hint-size="100%,100px"></x-import>
+              <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.InputTextArea" label="Qué objetivo querés lograr" required="{{ true }}" rows="{{ 2 }}" placeholder="Qué vas a poder hacer distinto después de la capacitación" hint-size="100%,100px"></x-import>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:flex-start">
+                <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Select" label="Quién tiene ese conocimiento" required="{{ true }}" value="{{ origenSolicitud }}" options="{{ origenOptions }}" on-change="{{ setOrigenSolicitud }}" hint-size="100%,72px"></x-import>
+                <sc-if value="{{ esInterno }}" hint-placeholder-val="{{ true }}">
+                  <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Select" label="Qué tecnomer" placeholder="Buscá a la persona" options="{{ tecnomerOptions }}" helper-text="Alguien de Tecnom que ya domine el tema" hint-size="100%,72px"></x-import>
+                </sc-if>
+                <sc-if value="{{ esExterno }}" hint-placeholder-val="{{ true }}">
+                  <div style="display:flex;flex-direction:column;gap:16px">
+                    <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.InputText" label="Nombre del proveedor" placeholder="Instituto, consultora o docente" hint-size="100%,72px"></x-import>
+                    <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.InputText" label="Link al curso" leading-icon="paperclip" placeholder="https://" helper-text="Si tenés el programa o el precio, agregalo en el link" hint-size="100%,72px"></x-import>
+                  </div>
+                </sc-if>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+                <span style="font-size:12px;line-height:18px;color:#8c8c94">Tu líder queda copiado en el pedido.</span>
+                <div style="display:flex;gap:8px">
+                  <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Button" kind="text" type="default" on-click="{{ toggleSolicitud }}" hint-size="auto,41px">Cancelar</x-import>
+                  <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Button" kind="filled" type="primary" leading-icon="envelope" hint-size="auto,41px">Enviar pedido</x-import>
+                </div>
+              </div>
+            </div>
+          </sc-if>
+        </section>
+      </div>
+      </sc-if>
+
+      <sc-if value="{{ isDetalle }}" hint-placeholder-val="{{ true }}">
+      <div data-screen-label="Detalle de curso" style="display:flex;flex-direction:column;gap:20px">
+        <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Button" kind="text" type="default" size="small" leading-icon="arrow-left" on-click="{{ goCatalogo }}" style="align-self:flex-start" hint-size="auto,30px">Volver al catálogo</x-import>
+        <div style="display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap">
+          <div style="display:flex;flex-direction:column;gap:20px;flex:1 1 620px;min-width:0">
+            <section style="display:flex;flex-direction:column;gap:16px;padding:24px;border-radius:12px;background:#ffffff;box-shadow:0 1px 3px rgba(0,0,0,0.1),0 1px 2px -1px rgba(0,0,0,0.1);box-sizing:border-box">
+              <div style="display:flex;align-items:center;gap:8px">
+                <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Chip" type="error" kind="soft" leading-icon="circle-exclamation" hint-size="auto,20px">Obligatorio — pendiente</x-import>
+                <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Chip" type="default" kind="soft" hint-size="auto,20px">Marketing · Sales</x-import>
+              </div>
+              <span style="font-family:var(--tds-font-display);font-weight:500;font-size:28px;line-height:36px;color:#1b1b1b;text-wrap:pretty">Curso Interno: CAPI Meta</span>
+              <p style="margin:0;font-size:14px;line-height:22px;color:#334155;max-width:72ch;text-wrap:pretty">Cómo funciona la API de Conversiones de Meta (CAPI) en Tecnom: qué eventos enviamos, cómo se corresponden con las etapas del embudo de venta y cómo leer el impacto en la calidad de los leads. Incluye autoevaluación previa y validación de conocimiento al cierre de cada módulo.</p>
+              <div style="display:flex;gap:12px;flex-wrap:wrap">
+                <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.SummaryItem" kind="bordered" icon="clock" label="Duración estimada" value="45 min" hint-size="auto,64px"></x-import>
+                <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.SummaryItem" kind="bordered" icon="list" label="Módulos" value="4" hint-size="auto,64px"></x-import>
+                <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.SummaryItem" kind="bordered" icon="bullseye" label="Umbral de aprobación" value="80%" hint-size="auto,64px"></x-import>
+                <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.SummaryItem" kind="bordered" icon="calendar" label="Fecha límite" value="28/08/2026" hint-size="auto,64px"></x-import>
+              </div>
+            </section>
+
+            <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Alert" type="warning" kind="outline" title="Por qué es obligatorio para vos" show-icon="{{ true }}" hint-size="100%,90px">Porque es conocimiento requerido para el desarrollo de tus competencias. Si no lo completás antes del 28/08/2026, se le avisa por mail a tu líder de área y a people@tecnom.com.ar.</x-import>
+
+            <section style="display:flex;flex-direction:column;gap:12px;padding:24px;border-radius:12px;background:#ffffff;box-shadow:0 1px 3px rgba(0,0,0,0.1),0 1px 2px -1px rgba(0,0,0,0.1);box-sizing:border-box">
+              <span style="font-family:var(--tds-font-display);font-weight:500;font-size:18px;line-height:24px;color:#1b1b1b">Contenido del curso</span>
+              <div style="display:flex;flex-direction:column">
+                <sc-for list="{{ modulos }}" as="m" hint-placeholder-count="4">
+                  <div style="display:flex;align-items:center;gap:16px;padding:12px 4px;border-bottom:1px solid #f1f5f9">
+                    <span style="display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#f3f3ff;font-size:12px;font-weight:600;color:#6135f2;flex-shrink:0">{{ m.n }}</span>
+                    <div style="display:flex;flex-direction:column;gap:2px;flex-grow:1;min-width:0">
+                      <span style="font-size:14px;line-height:21px;font-weight:500;color:#1e293b">{{ m.titulo }}</span>
+                      <span style="font-size:12px;line-height:16px;color:#8c8c94">{{ m.detalle }}</span>
+                    </div>
+                    <span style="font-size:12px;line-height:16px;color:#64748b;flex-shrink:0">{{ m.duracion }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </section>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:16px;flex:0 0 320px">
+            <section style="display:flex;flex-direction:column;gap:16px;padding:20px;border-radius:16px;background:#ffffff;box-shadow:0 1px 3px rgba(0,0,0,0.1),0 1px 2px -1px rgba(0,0,0,0.1);box-sizing:border-box">
+              <div style="display:flex;flex-direction:column;gap:4px">
+                <span style="font-size:12px;line-height:16px;color:#8c8c94">Tu estado</span>
+                <span style="font-family:var(--tds-font-display);font-weight:500;font-size:20px;line-height:28px;color:#1b1b1b">No iniciado</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:6px">
+                <div style="height:6px;border-radius:100px;background:#ebe9f0;overflow:hidden">
+                  <div style="width:0%;height:6px;background:#6135f2"></div>
+                </div>
+                <span style="font-size:12px;line-height:16px;color:#64748b">Faltan 22 días para la fecha límite</span>
+              </div>
+              <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Button" kind="filled" type="primary" size="large" full-width="{{ true }}" leading-icon="play" on-click="{{ goProgreso }}" hint-size="100%,52px">Comenzar el curso</x-import>
+              <span style="font-size:12px;line-height:18px;color:#8c8c94;text-wrap:pretty">Arranca con la autoevaluación previa: qué creés que sabés hoy sobre el tema. Se guarda en el registro consolidado.</span>
+            </section>
+            <section style="display:flex;flex-direction:column;gap:12px;padding:20px;border-radius:12px;background:#f7f7f8;box-sizing:border-box">
+              <span style="font-size:13px;line-height:20px;font-weight:600;color:#1b1b1b">Después de terminar</span>
+              <sc-for list="{{ posCurso }}" as="p" hint-placeholder-count="3">
+                <div style="display:flex;align-items:flex-start;gap:10px">
+                  <span style="font-family:var(--tds-font-icon);font-weight:900;font-size:14px;line-height:20px;color:#359d36;flex-shrink:0">&#xf058;</span>
+                  <span style="font-size:13px;line-height:20px;color:#595961;text-wrap:pretty">{{ p.texto }}</span>
+                </div>
+              </sc-for>
+            </section>
+          </div>
+        </div>
+      </div>
+      </sc-if>
+
+      <sc-if value="{{ isProgreso }}" hint-placeholder-val="{{ true }}">
+      <div data-screen-label="Mi progreso" style="display:flex;flex-direction:column;gap:20px">
+        <div style="display:flex;gap:16px;flex-wrap:wrap">
+          <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.AmountSimpleCard" amount="6" subtext="Cursos asignados" color="purple" hint-size="220px,112px"></x-import>
+          <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.AmountSimpleCard" amount="3" subtext="Aprobados" color="green" hint-size="220px,112px"></x-import>
+          <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.AmountSimpleCard" amount="2" subtext="Obligatorios pendientes" color="red" hint-size="220px,112px"></x-import>
+          <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.AmountSimpleCard" amount="{{ puntajePromedio }}" subtext="Puntaje final promedio (1-5)" color="blue" hint-size="220px,112px"></x-import>
+        </div>
+
+        <section style="display:flex;flex-direction:column;gap:16px;padding:20px;border-radius:12px;background:#ffffff;box-shadow:0 1px 3px rgba(0,0,0,0.1),0 1px 2px -1px rgba(0,0,0,0.1);box-sizing:border-box">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+            <div style="display:flex;flex-direction:column;gap:2px">
+              <span style="font-family:var(--tds-font-display);font-weight:500;font-size:18px;line-height:24px;color:#1b1b1b">Mi historial de capacitaciones</span>
+              <span style="font-size:12px;line-height:16px;color:#8c8c94">Datos leídos del registro consolidado — legajo 1042</span>
+            </div>
+            <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Button" kind="outlined" type="default" size="small" leading-icon="download" hint-size="auto,30px">Exportar</x-import>
+          </div>
+          <div style="display:grid;grid-template-columns:2.4fr 1.1fr 1.3fr 0.9fr 1.1fr 1.4fr 1.2fr;align-items:center;gap:12px;padding:0 8px 8px;border-bottom:1px solid #cbd5e1">
+            <span style="font-size:12px;line-height:16px;font-weight:500;color:#64748b">Curso</span>
+            <span style="font-size:12px;line-height:16px;font-weight:500;color:#64748b">Tipo</span>
+            <span style="font-size:12px;line-height:16px;font-weight:500;color:#64748b">Estado</span>
+            <span style="font-size:12px;line-height:16px;font-weight:500;color:#64748b;text-align:right">Autoeval.</span>
+            <span style="font-size:12px;line-height:16px;font-weight:500;color:#64748b;text-align:right">Puntaje final</span>
+            <span style="font-size:12px;line-height:16px;font-weight:500;color:#64748b">Fecha de finalización</span>
+            <span style="font-size:12px;line-height:16px;font-weight:500;color:#64748b;text-align:right">Transf. 30 días</span>
+          </div>
+          <div style="display:flex;flex-direction:column">
+            <sc-for list="{{ misCursos }}" as="r" hint-placeholder-count="6">
+              <div style="display:grid;grid-template-columns:2.4fr 1.1fr 1.3fr 0.9fr 1.1fr 1.4fr 1.2fr;align-items:center;gap:12px;padding:12px 8px;border-bottom:1px solid #f1f5f9;cursor:pointer" style-hover="background:rgba(30,41,59,0.05)" onClick="{{ r.open }}">
+                <span style="font-size:14px;line-height:21px;color:#1e293b;font-weight:500;overflow:hidden;text-overflow:ellipsis">{{ r.nombre }}</span>
+                <span style="font-size:13px;line-height:20px;color:#64748b">{{ r.tipo }}</span>
+                <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Chip" type="{{ r.chipType }}" kind="soft" hint-size="auto,20px">{{ r.estado }}</x-import>
+                <span style="font-size:14px;line-height:21px;color:#595961;text-align:right">{{ r.autoeval }}</span>
+                <span style="font-size:14px;line-height:21px;color:#1e293b;font-weight:600;text-align:right">{{ r.nota }}</span>
+                <span style="font-size:13px;line-height:20px;color:#64748b">{{ r.fecha }}</span>
+                <span style="font-size:14px;line-height:21px;color:#595961;text-align:right">{{ r.transfer }}</span>
+              </div>
+            </sc-for>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span style="font-size:12px;line-height:16px;color:#8c8c94">Escala del puntaje final:</span>
+            <sc-for list="{{ escala }}" as="e" hint-placeholder-count="5">
+              <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Chip" type="default" kind="soft" hint-size="auto,20px">{{ e.label }}</x-import>
+            </sc-for>
+          </div>
+          <span style="font-size:12px;line-height:18px;color:#8c8c94;text-wrap:pretty">El puntaje final se lee de la columna "Nivel" del registro consolidado. La nota de transferencia la completa tu líder a los 30 días de haber tomado el curso, en la misma escala 1-5 de desempeño.</span>
+        </section>
+      </div>
+      </sc-if>
+
+      <sc-if value="{{ isLider }}" hint-placeholder-val="{{ true }}">
+      <div data-screen-label="Vista de líder" style="display:flex;flex-direction:column;gap:20px">
+        <sc-if value="{{ hayVencidos }}" hint-placeholder-val="{{ true }}">
+          <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Alert" type="error" kind="soft" title="{{ vencidosTitulo }}" show-icon="{{ true }}" hint-size="100%,80px">{{ vencidosTexto }}</x-import>
+        </sc-if>
+        <div style="display:flex;gap:16px;flex-wrap:wrap">
+          <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.AmountSimpleCard" amount="{{ teamCount }}" subtext="Colaboradores a cargo" color="purple" hint-size="220px,112px"></x-import>
+          <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.AmountSimpleCard" amount="78%" subtext="Avance de obligatorios" color="blue" hint-size="220px,112px"></x-import>
+          <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.AmountSimpleCard" amount="3" subtext="Pendientes de tomar" color="amber" hint-size="220px,112px"></x-import>
+          <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.AmountSimpleCard" amount="2" subtext="Transferencias a evaluar" color="red" hint-size="220px,112px"></x-import>
+        </div>
+
+        <section style="display:flex;flex-direction:column;gap:16px;padding:20px;border-radius:12px;background:#ffffff;box-shadow:0 1px 3px rgba(0,0,0,0.1),0 1px 2px -1px rgba(0,0,0,0.1);box-sizing:border-box">
+          <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap">
+            <div style="display:flex;flex-direction:column;gap:2px">
+              <span style="font-family:var(--tds-font-display);font-weight:500;font-size:18px;line-height:24px;color:#1b1b1b">Mi equipo a cargo</span>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                <span style="font-size:12px;line-height:16px;color:#8c8c94">Equipo a cargo según el organigrama de Factorial · el puntaje final sale de la columna "Nivel" del registro consolidado</span>
+                <span style="display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:100px;background:#f3f3ff">
+                  <span style="width:6px;height:6px;border-radius:50%;background:#359d36"></span>
+                  <span style="font-size:11px;line-height:16px;color:#595961">Sincronizado con Factorial · hace 3 h</span>
+                </span>
+                <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Button" kind="text" type="primary" size="small" leading-icon="arrows-rotate" hint-size="auto,30px">Refrescar</x-import>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px">
+              <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Select" size="small" placeholder="Colaborador" value="{{ filtroPersona }}" options="{{ personaOptions }}" on-change="{{ setFiltroPersona }}" style="width:200px" hint-size="200px,30px"></x-import>
+              <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Select" size="small" placeholder="Curso" options="{{ cursoOptions }}" style="width:220px" hint-size="220px,30px"></x-import>
+              <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Select" size="small" placeholder="Estado" options="{{ estadoOptions }}" style="width:150px" hint-size="150px,30px"></x-import>
+            </div>
+          </div>
+          <div style="overflow-x:auto">
+          <div style="display:grid;grid-template-columns:minmax(210px,1.6fr) minmax(200px,2fr) 1.3fr 0.9fr 1.3fr 1fr 1.2fr;min-width:1000px;align-items:center;gap:12px;padding:0 8px 8px;border-bottom:1px solid #cbd5e1">
+            <span style="font-size:12px;line-height:16px;font-weight:500;color:#64748b">Colaborador</span>
+            <span style="font-size:12px;line-height:16px;font-weight:500;color:#64748b">Curso</span>
+            <span style="font-size:12px;line-height:16px;font-weight:500;color:#64748b">Estado</span>
+            <span style="font-size:12px;line-height:16px;font-weight:500;color:#64748b;text-align:right">Autoeval.</span>
+            <span style="font-size:12px;line-height:16px;font-weight:500;color:#64748b;text-align:right">Puntaje final</span>
+            <span style="font-size:12px;line-height:16px;font-weight:500;color:#64748b">Fecha</span>
+            <span style="font-size:12px;line-height:16px;font-weight:500;color:#64748b;text-align:right">Transf. 30 días</span>
+          </div>
+          <div style="display:flex;flex-direction:column;min-width:1000px">
+            <sc-for list="{{ equipo }}" as="r" hint-placeholder-count="8">
+              <div style="display:grid;grid-template-columns:minmax(210px,1.6fr) minmax(200px,2fr) 1.3fr 0.9fr 1.3fr 1fr 1.2fr;min-width:1000px;align-items:center;gap:12px;padding:10px 8px;border-bottom:1px solid #f1f5f9">
+                <div style="display:flex;align-items:center;gap:8px;min-width:0">
+                  <sc-if value="{{ r.first }}" hint-placeholder-val="{{ true }}">
+                    <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Avatar" initials="{{ r.initials }}" size="sm" hint-size="32px,32px"></x-import>
+                    <div style="display:flex;flex-direction:column;min-width:0">
+                      <span style="font-size:13px;line-height:18px;font-weight:600;color:#1e293b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.persona }}</span>
+                      <span style="font-size:11px;line-height:14px;color:#8c8c94;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.puesto }}</span>
+                    </div>
+                  </sc-if>
+                </div>
+                <span style="font-size:14px;line-height:21px;color:#1e293b;overflow:hidden;text-overflow:ellipsis">{{ r.curso }}</span>
+                <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Chip" type="{{ r.chipType }}" kind="soft" hint-size="auto,20px">{{ r.estado }}</x-import>
+                <span style="font-size:14px;line-height:21px;color:#595961;text-align:right">{{ r.autoeval }}</span>
+                <span style="font-size:14px;line-height:21px;color:#1e293b;font-weight:600;text-align:right">{{ r.nota }}</span>
+                <span style="font-size:13px;line-height:20px;color:#64748b">{{ r.fecha }}</span>
+                <span style="font-size:14px;line-height:21px;color:#595961;text-align:right">{{ r.transfer }}</span>
+              </div>
+            </sc-for>
+          </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span style="font-size:12px;line-height:16px;color:#8c8c94">Escala del puntaje final:</span>
+            <sc-for list="{{ escala }}" as="e" hint-placeholder-count="5">
+              <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Chip" type="default" kind="soft" hint-size="auto,20px">{{ e.label }}</x-import>
+            </sc-for>
+          </div>
+        </section>
+
+        <section style="display:flex;flex-direction:column;gap:16px;padding:20px;border-radius:12px;background:#ffffff;box-shadow:0 1px 3px rgba(0,0,0,0.1),0 1px 2px -1px rgba(0,0,0,0.1);box-sizing:border-box">
+          <div style="display:flex;flex-direction:column;gap:2px">
+            <span style="font-family:var(--tds-font-display);font-weight:500;font-size:18px;line-height:24px;color:#1b1b1b">Qué te dicen los cursos de cada persona</span>
+            <span style="font-size:12px;line-height:18px;color:#8c8c94">Lectura de fortalezas e intereses armada con los cursos que tomó cada uno — obligatorios y opcionales — y su transferencia a la tarea.</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px">
+            <sc-for list="{{ insights }}" as="i" hint-placeholder-count="5">
+              <div style="display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:12px;background:#f7f7f8;box-sizing:border-box">
+                <div style="display:flex;align-items:center;gap:10px">
+                  <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Avatar" initials="{{ i.initials }}" size="sm" hint-size="32px,32px"></x-import>
+                  <div style="display:flex;flex-direction:column;min-width:0">
+                    <span style="font-size:13px;line-height:18px;font-weight:600;color:#1e293b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ i.persona }}</span>
+                    <span style="font-size:11px;line-height:14px;color:#8c8c94">{{ i.puesto }}</span>
+                  </div>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <span style="font-size:11px;line-height:14px;font-weight:600;color:#595961">Fortalezas</span>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap">
+                    <sc-for list="{{ i.fortalezas }}" as="t" hint-placeholder-count="2">
+                      <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Chip" type="success" kind="soft" hint-size="auto,20px">{{ t.label }}</x-import>
+                    </sc-for>
+                  </div>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <span style="font-size:11px;line-height:14px;font-weight:600;color:#595961">Interés declarado por lo que elige</span>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap">
+                    <sc-for list="{{ i.intereses }}" as="t" hint-placeholder-count="1">
+                      <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Chip" type="primary" kind="soft" hint-size="auto,20px">{{ t.label }}</x-import>
+                    </sc-for>
+                  </div>
+                </div>
+                <span style="font-size:12px;line-height:18px;color:#595961;text-wrap:pretty">{{ i.texto }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </section>
+
+        <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Alert" type="info" kind="outline" title="Asignás solo dentro de tu equipo" show-icon="{{ true }}" hint-size="100%,80px">Podés marcar un curso como obligatorio para las personas que tenés a cargo y ponerle fecha límite. Las asignaciones quedan visibles para People Success en el panel consolidado.</x-import>
+        <div style="display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap">
+          <section style="display:flex;flex-direction:column;gap:16px;padding:20px;border-radius:12px;background:#ffffff;box-shadow:0 1px 3px rgba(0,0,0,0.1),0 1px 2px -1px rgba(0,0,0,0.1);box-sizing:border-box;flex:1 1 520px">
+            <div style="display:flex;flex-direction:column;gap:2px">
+              <span style="font-family:var(--tds-font-display);font-weight:500;font-size:18px;line-height:24px;color:#1b1b1b">Asignar un curso a tu equipo</span>
+              <span style="font-size:12px;line-height:18px;color:#8c8c94">Elegí el curso, marcá a quién le corresponde y definí la fecha límite.</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:16px">
+              <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Select" label="Curso" required="{{ true }}" placeholder="Elegí el curso" options="{{ cursoOptions }}" hint-size="100%,72px"></x-import>
+              <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.InputDate" label="Fecha límite" optional="{{ true }}" placeholder="dd/mm/aaaa" hint-size="100%,72px"></x-import>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div style="display:flex;align-items:center;justify-content:space-between">
+                <span style="font-size:12px;line-height:16px;font-weight:500;color:#64748b">A quién se lo asignás</span>
+                <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Button" kind="text" type="primary" size="small" on-click="{{ toggleTodos }}" hint-size="auto,30px">{{ toggleTodosLabel }}</x-import>
+              </div>
+              <div style="display:flex;flex-direction:column;border-radius:6px;box-shadow:inset 0 0 0 1px #e0e0e5;overflow:hidden">
+                <sc-for list="{{ miEquipo }}" as="p" hint-placeholder-count="4">
+                  <div style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-bottom:1px solid #f1f5f9">
+                    <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Checkbox" checked="{{ p.checked }}" on-change="{{ p.toggle }}" hint-size="18px,18px"></x-import>
+                    <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Avatar" initials="{{ p.initials }}" size="sm" hint-size="32px,32px"></x-import>
+                    <div style="display:flex;flex-direction:column;gap:2px;flex-grow:1;min-width:0">
+                      <span style="font-size:13px;line-height:18px;font-weight:600;color:#1e293b">{{ p.persona }}</span>
+                      <span style="font-size:11px;line-height:14px;color:#8c8c94">{{ p.puesto }}</span>
+                    </div>
+                    <span style="font-size:12px;line-height:16px;color:#64748b;flex-shrink:0">{{ p.resumen }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px;border-radius:6px;background:#f7f7f8">
+              <div style="display:flex;flex-direction:column;gap:2px">
+                <span style="font-size:14px;line-height:21px;font-weight:500;color:#1e293b">Marcar como obligatorio</span>
+                <span style="font-size:12px;line-height:16px;color:#8c8c94">Si lo dejás apagado, queda sugerido y opcional</span>
+              </div>
+              <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Switch" checked="{{ true }}" icon="{{ true }}" hint-size="44px,24px"></x-import>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+              <span style="font-size:13px;line-height:20px;color:#595961">{{ seleccionResumen }}</span>
+              <div style="display:flex;gap:8px">
+                <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Button" kind="text" type="default" on-click="{{ limpiarSeleccion }}" hint-size="auto,41px">Limpiar</x-import>
+                <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Button" kind="filled" type="primary" leading-icon="check" hint-size="auto,41px">Asignar curso</x-import>
+              </div>
+            </div>
+          </section>
+
+          <section style="display:flex;flex-direction:column;gap:12px;padding:20px;border-radius:12px;background:#ffffff;box-shadow:0 1px 3px rgba(0,0,0,0.1),0 1px 2px -1px rgba(0,0,0,0.1);box-sizing:border-box;flex:1 1 340px">
+            <span style="font-family:var(--tds-font-display);font-weight:500;font-size:16px;line-height:24px;color:#1b1b1b">Asignaciones que hiciste</span>
+            <sc-for list="{{ asignacionesLider }}" as="a" hint-placeholder-count="3">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #f1f5f9">
+                <div style="display:flex;flex-direction:column;gap:4px;min-width:0">
+                  <span style="font-size:13px;line-height:20px;font-weight:500;color:#1e293b;overflow:hidden;text-overflow:ellipsis">{{ a.curso }}</span>
+                  <span style="font-size:11px;line-height:14px;color:#8c8c94">{{ a.meta }}</span>
+                </div>
+                <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Chip" type="{{ a.chipType }}" kind="soft" hint-size="auto,20px">{{ a.estado }}</x-import>
+              </div>
+            </sc-for>
+            <span style="font-size:12px;line-height:18px;color:#8c8c94;text-wrap:pretty">People Success puede revisar o ampliar cualquier asignación desde el panel admin.</span>
+          </section>
+        </div>
+      </div>
+      </sc-if>
+
+      <sc-if value="{{ isAdmin }}" hint-placeholder-val="{{ true }}">
+      <div data-screen-label="Panel admin" style="display:flex;flex-direction:column;gap:20px">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 16px;border-radius:12px;background:#ffffff;box-shadow:inset 0 0 0 1px #e0e0e5;box-sizing:border-box;flex-wrap:wrap">
+          <div style="display:flex;align-items:center;gap:12px">
+            <span style="font-family:var(--tds-font-icon);font-weight:400;font-size:20px;line-height:1;color:#6135f2">&#xf0c0;</span>
+            <div style="display:flex;flex-direction:column;gap:2px">
+              <span style="font-size:14px;line-height:21px;font-weight:600;color:#1b1b1b">Nómina y organigrama · Factorial</span>
+              <span style="font-size:12px;line-height:16px;color:#8c8c94">Última sincronización hoy 07:00 · 57 personas activas, 13 líderes con equipo a cargo. Se sincroniza una vez por día. Acceso al panel: Natalia Rodríguez Aguiar y Alejandra Bernasconi.</span>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px">
+            <span style="display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:100px;background:#f0fdf1">
+              <span style="width:6px;height:6px;border-radius:50%;background:#359d36"></span>
+              <span style="font-size:11px;line-height:16px;color:#2d7a2e">Al día</span>
+            </span>
+            <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Button" kind="outlined" type="primary" size="small" leading-icon="arrows-rotate" hint-size="auto,30px">Sincronizar ahora</x-import>
+          </div>
+        </div>
+        <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.TabGroup" tabs="{{ adminTabs }}" value="{{ adminTab }}" on-change="{{ setAdminTab }}" hint-size="100%,48px"></x-import>
+
+        <sc-if value="{{ isAdminAlta }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap">
+          <section style="display:flex;flex-direction:column;gap:16px;padding:24px;border-radius:12px;background:#ffffff;box-shadow:0 1px 3px rgba(0,0,0,0.1),0 1px 2px -1px rgba(0,0,0,0.1);box-sizing:border-box;flex:1 1 560px">
+            <div style="display:flex;flex-direction:column;gap:2px">
+              <span style="font-family:var(--tds-font-display);font-weight:500;font-size:18px;line-height:24px;color:#1b1b1b">Alta de curso en el catálogo</span>
+              <span style="font-size:12px;line-height:18px;color:#8c8c94">El curso se linkea al HTML generado con el motor existente. No se crea contenido nuevo acá.</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+              <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.InputText" label="Nombre del curso" required="{{ true }}" placeholder="Curso Interno: CAPI Meta" hint-size="100%,72px"></x-import>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Select" label="Área de conocimiento" required="{{ true }}" placeholder="Elegí una categoría" options="{{ categorias }}" hint-size="100%,72px"></x-import>
+                <sc-if value="{{ nuevaCatAbierta }}" hint-placeholder-val="{{ true }}">
+                  <div style="display:flex;align-items:flex-end;gap:8px">
+                    <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.InputText" size="small" value="{{ nuevaCat }}" placeholder="Nombre de la categoría" on-change="{{ setNuevaCat }}" style="flex-grow:1" hint-size="100%,30px"></x-import>
+                    <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Button" kind="filled" type="primary" size="small" leading-icon="check" on-click="{{ crearCat }}" hint-size="auto,30px">Crear</x-import>
+                  </div>
+                </sc-if>
+                <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Button" kind="text" type="primary" size="small" leading-icon="{{ nuevaCatIcon }}" on-click="{{ toggleNuevaCat }}" style="align-self:flex-start" hint-size="auto,30px">{{ nuevaCatLabel }}</x-import>
+              </div>
+              <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.InputText" label="Duración estimada" placeholder="45 min" hint-size="100%,72px"></x-import>
+              <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.InputDate" label="Fecha límite" optional="{{ true }}" placeholder="dd/mm/aaaa" helper-text="Solo si el curso es obligatorio" hint-size="100%,72px"></x-import>
+            </div>
+            <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.InputText" label="Link al HTML del curso" required="{{ true }}" leading-icon="paperclip" placeholder="https://cursos.tecnom.com.ar/capi-meta.html" hint-size="100%,72px"></x-import>
+            <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.InputTextArea" label="Descripción" rows="{{ 3 }}" placeholder="Qué se aprende y para quién es" hint-size="100%,110px"></x-import>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px;border-radius:6px;background:#f7f7f8">
+              <div style="display:flex;flex-direction:column;gap:2px">
+                <span style="font-size:14px;line-height:21px;font-weight:500;color:#1e293b">Marcar como obligatorio</span>
+                <span style="font-size:12px;line-height:16px;color:#8c8c94">Habilita la asignación por área o por persona</span>
+              </div>
+              <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Switch" checked="{{ true }}" icon="{{ true }}" hint-size="44px,24px"></x-import>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:12px;background:#f3f3ff;box-sizing:border-box">
+              <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap">
+                <div style="display:flex;flex-direction:column;gap:2px">
+                  <span style="font-size:14px;line-height:21px;font-weight:600;color:#1b1b1b">Asignación sugerida por la temática</span>
+                  <span style="font-size:12px;line-height:18px;color:#595961;text-wrap:pretty">Según el área elegida y los puestos de la nómina de Factorial. Revisala y ajustala antes de publicar — podés sacar o agregar a quien quieras.</span>
+                </div>
+                <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Chip" type="primary" kind="soft" leading-icon="users" hint-size="auto,20px">{{ altaResumen }}</x-import>
+              </div>
+              <div style="display:flex;flex-direction:column;border-radius:6px;background:#ffffff;box-shadow:inset 0 0 0 1px #d5c7ff;overflow:hidden">
+                <sc-for list="{{ altaSugeridos }}" as="p" hint-placeholder-count="4">
+                  <div style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-bottom:1px solid #f1f5f9">
+                    <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Checkbox" checked="{{ p.checked }}" on-change="{{ p.toggle }}" hint-size="18px,18px"></x-import>
+                    <div style="display:flex;flex-direction:column;gap:2px;flex-grow:1;min-width:0">
+                      <span style="font-size:13px;line-height:18px;font-weight:600;color:#1e293b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.nombre }}</span>
+                      <span style="font-size:11px;line-height:14px;color:#8c8c94">{{ p.detalle }}</span>
+                    </div>
+                    <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Chip" type="{{ p.chipType }}" kind="soft" hint-size="auto,20px">{{ p.origen }}</x-import>
+                  </div>
+                </sc-for>
+              </div>
+              <div style="display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap">
+                <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Select" size="small" placeholder="Agregar otra persona o área" options="{{ agregarOptions }}" on-change="{{ agregarPersona }}" style="width:280px" hint-size="280px,30px"></x-import>
+                <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Button" kind="text" type="primary" size="small" leading-icon="plus" hint-size="auto,30px">Agregar</x-import>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:flex-end;gap:8px">
+              <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Button" kind="text" type="default" hint-size="auto,41px">Cancelar</x-import>
+              <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Button" kind="filled" type="primary" leading-icon="plus" hint-size="auto,41px">Publicar en el catálogo</x-import>
+            </div>
+          </section>
+
+          <section style="display:flex;flex-direction:column;gap:12px;padding:20px;border-radius:12px;background:#ffffff;box-shadow:0 1px 3px rgba(0,0,0,0.1),0 1px 2px -1px rgba(0,0,0,0.1);box-sizing:border-box;flex:0 0 340px">
+            <span style="font-family:var(--tds-font-display);font-weight:500;font-size:16px;line-height:24px;color:#1b1b1b">Cursos publicados</span>
+            <sc-for list="{{ publicados }}" as="p" hint-placeholder-count="5">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #f1f5f9">
+                <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
+                  <span style="font-size:13px;line-height:20px;font-weight:500;color:#1e293b;overflow:hidden;text-overflow:ellipsis">{{ p.nombre }}</span>
+                  <span style="font-size:11px;line-height:14px;color:#8c8c94">{{ p.meta }}</span>
+                </div>
+                <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.IconButton" icon="pen" kind="standart" size="small" label="Editar" hint-size="30px,30px"></x-import>
+              </div>
+            </sc-for>
+          </section>
+        </div>
+        </sc-if>
+
+        <sc-if value="{{ isAdminAsignacion }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <section style="display:flex;flex-direction:column;gap:16px;padding:20px;border-radius:12px;background:#ffffff;box-shadow:inset 0 0 0 1px #d5c7ff,0 1px 3px rgba(0,0,0,0.06);box-sizing:border-box">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+              <div style="display:flex;flex-direction:column;gap:2px">
+                <span style="font-family:var(--tds-font-display);font-weight:500;font-size:18px;line-height:24px;color:#1b1b1b">Sugerencias automáticas para revisar</span>
+                <span style="font-size:12px;line-height:18px;color:#8c8c94">Cruce de la temática del curso con área y puesto de la nómina. Nada se asigna sin tu confirmación.</span>
+              </div>
+              <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Button" kind="outlined" type="primary" size="small" leading-icon="arrows-rotate" hint-size="auto,30px">Recalcular</x-import>
+            </div>
+            <sc-for list="{{ sugerencias }}" as="s" hint-placeholder-count="3">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px;border-radius:6px;background:#f3f3ff">
+                <div style="display:flex;flex-direction:column;gap:4px;min-width:0">
+                  <span style="font-size:14px;line-height:21px;font-weight:600;color:#1b1b1b">{{ s.curso }}</span>
+                  <span style="font-size:13px;line-height:20px;color:#595961;text-wrap:pretty">{{ s.motivo }}</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:12px;flex-shrink:0">
+                  <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Chip" type="primary" kind="soft" leading-icon="users" hint-size="auto,20px">{{ s.personas }}</x-import>
+                  <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Button" kind="text" type="default" size="small" hint-size="auto,30px">Descartar</x-import>
+                  <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Button" kind="filled" type="primary" size="small" leading-icon="check" hint-size="auto,30px">Confirmar</x-import>
+                </div>
+              </div>
+            </sc-for>
+          </section>
+
+          <section style="display:flex;flex-direction:column;gap:16px;padding:20px;border-radius:12px;background:#ffffff;box-shadow:0 1px 3px rgba(0,0,0,0.1),0 1px 2px -1px rgba(0,0,0,0.1);box-sizing:border-box">
+            <span style="font-family:var(--tds-font-display);font-weight:500;font-size:18px;line-height:24px;color:#1b1b1b">Asignación manual</span>
+            <div style="display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:16px;align-items:flex-end">
+              <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Select" label="Curso" placeholder="Elegí el curso" options="{{ cursoOptions }}" hint-size="100%,72px"></x-import>
+              <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Select" label="Alcance" placeholder="Área, puesto o personas" options="{{ alcanceOptions }}" hint-size="100%,72px"></x-import>
+              <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.InputDate" label="Fecha límite" placeholder="dd/mm/aaaa" hint-size="100%,72px"></x-import>
+              <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Button" kind="filled" type="primary" leading-icon="plus" hint-size="auto,41px">Asignar</x-import>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <span style="font-size:12px;line-height:16px;font-weight:500;color:#64748b">Destinatarios seleccionados</span>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <sc-for list="{{ destinatarios }}" as="d" hint-placeholder-count="4">
+                  <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Chip" type="default" kind="soft" leading-icon="user" hint-size="auto,20px">{{ d.label }}</x-import>
+                </sc-for>
+              </div>
+            </div>
+          </section>
+        </div>
+        </sc-if>
+
+        <sc-if value="{{ isAdminConsolidado }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <section style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:16px 20px;border-radius:12px;background:#ffffff;box-shadow:0 1px 3px rgba(0,0,0,0.1),0 1px 2px -1px rgba(0,0,0,0.1);box-sizing:border-box;flex-wrap:wrap">
+            <div style="display:flex;flex-direction:column;gap:2px">
+              <span style="font-family:var(--tds-font-display);font-weight:500;font-size:18px;line-height:24px;color:#1b1b1b">{{ metricaTitulo }}</span>
+              <span style="font-size:12px;line-height:18px;color:#8c8c94">{{ metricaSubtitulo }}</span>
+            </div>
+            <div style="display:flex;align-items:flex-end;gap:8px">
+              <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Select" size="small" value="{{ filtroCurso }}" options="{{ cursoMetricaOptions }}" on-change="{{ setFiltroCurso }}" style="width:280px" hint-size="280px,30px"></x-import>
+              <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Button" kind="outlined" type="default" size="small" leading-icon="download" hint-size="auto,30px">Exportar</x-import>
+            </div>
+          </section>
+          <div style="display:flex;gap:16px;flex-wrap:wrap">
+            <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.AmountDetailCard" icon="users" title="Alcanzados" amount="{{ m.alcanzados }}" subtext="{{ m.alcanzadosSub }}" hint-size="220px,141px"></x-import>
+            <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.AmountDetailCard" icon="circle-check" title="Aprobados" amount="{{ m.aprobados }}" subtext="{{ m.aprobadosSub }}" hint-size="220px,141px"></x-import>
+            <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.AmountDetailCard" icon="circle-exclamation" title="Vencidos" amount="{{ m.vencidos }}" subtext="avisados a líderes y People" hint-size="220px,141px"></x-import>
+            <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.AmountDetailCard" icon="bullseye" title="Puntaje final" amount="{{ m.puntaje }}" subtext="promedio escala 1-5" hint-size="220px,141px"></x-import>
+            <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.AmountDetailCard" icon="chart-line" title="Transferencia 30 días" amount="{{ m.transferencia }}" subtext="promedio escala 1-5" hint-size="220px,141px"></x-import>
+          </div>
+          <div style="display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap">
+            <section style="display:flex;flex-direction:column;gap:16px;padding:20px;border-radius:12px;background:#ffffff;box-shadow:0 1px 3px rgba(0,0,0,0.1),0 1px 2px -1px rgba(0,0,0,0.1);box-sizing:border-box;flex:1 1 520px">
+              <span style="font-family:var(--tds-font-display);font-weight:500;font-size:18px;line-height:24px;color:#1b1b1b">Detalle por área</span>
+              <sc-for list="{{ metricaAreas }}" as="a" hint-placeholder-count="5">
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <div style="display:flex;align-items:center;justify-content:space-between">
+                    <span style="font-size:14px;line-height:21px;color:#1e293b">{{ a.area }}</span>
+                    <span style="font-size:13px;line-height:20px;color:#64748b">{{ a.detalle }}</span>
+                  </div>
+                  <div style="height:8px;border-radius:100px;background:#f1f5f9;overflow:hidden">
+                    <div style="width:{{ a.pct }};height:8px;border-radius:100px;background:#6135f2"></div>
+                  </div>
+                </div>
+              </sc-for>
+            </section>
+            <section style="display:flex;flex-direction:column;gap:12px;padding:20px;border-radius:12px;background:#ffffff;box-shadow:0 1px 3px rgba(0,0,0,0.1),0 1px 2px -1px rgba(0,0,0,0.1);box-sizing:border-box;flex:1 1 380px">
+              <span style="font-family:var(--tds-font-display);font-weight:500;font-size:18px;line-height:24px;color:#1b1b1b">Avance por curso</span>
+              <sc-for list="{{ avanceCursos }}" as="c" hint-placeholder-count="4">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #f1f5f9;cursor:pointer" style-hover="background:rgba(30,41,59,0.05)" onClick="{{ c.filtrar }}">
+                  <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
+                    <span style="font-size:13px;line-height:20px;font-weight:500;color:#1e293b;overflow:hidden;text-overflow:ellipsis">{{ c.nombre }}</span>
+                    <span style="font-size:11px;line-height:14px;color:#8c8c94">{{ c.meta }}</span>
+                  </div>
+                  <span style="font-family:var(--tds-font-display);font-weight:600;font-size:16px;line-height:24px;color:#6135f2;flex-shrink:0">{{ c.pct }}</span>
+                </div>
+              </sc-for>
+              <div style="display:flex;flex-direction:column;gap:10px;padding-top:8px;border-top:1px solid #f1f5f9">
+                <span style="font-size:12px;line-height:16px;font-weight:600;color:#595961">Avance por área de conocimiento</span>
+                <sc-for list="{{ avanceCategorias }}" as="k" hint-placeholder-count="5">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+                    <x-import component-from-global-scope="TecnomTDSDesignSystem_4981bb.Chip" type="secondary" kind="soft" leading-icon="tag" hint-size="auto,20px">{{ k.cat }}</x-import>
+                    <span style="font-size:12px;line-height:16px;color:#64748b">{{ k.detalle }}</span>
+                  </div>
+                </sc-for>
+              </div>
+              <span style="font-size:12px;line-height:18px;color:#8c8c94;text-wrap:pretty">El área de conocimiento viaja en la exportación del reporte consolidado, como una columna más junto al curso. Tocá un curso para ver sus métricas individualizadas arriba. Todo sale del mismo Google Sheet consolidado — el portal no lleva un registro paralelo.</span>
+            </section>
+          </div>
+        </div>
+        </sc-if>
+      </div>
+      </sc-if>
+
+    </main>
+  </div>
+</div>
+</sc-if>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;usuario&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Sofía Depascual&quot;,&quot;Nicolás Barrena&quot;,&quot;Alejandra Bernasconi&quot;,&quot;Natalia Rodríguez Aguiar&quot;,&quot;Rodrigo Gastón Blaya&quot;],&quot;default&quot;:&quot;Sofía Depascual&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Prototipo&quot;},&quot;pantallaInicial&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;login&quot;,&quot;catalogo&quot;,&quot;detalle&quot;,&quot;progreso&quot;,&quot;lider&quot;,&quot;admin&quot;],&quot;default&quot;:&quot;login&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Prototipo&quot;},&quot;destacarObligatorios&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Catálogo&quot;}}">
+class Component extends DCLogic {
+  state = { screen: null, user: null, adminTab: 'alta', sel: { 'Denise Paruzzo': true, 'Jesica Miranda': true } };
+
+  // Rol derivado del organigrama de Factorial: admin = lista corta de People Success,
+  // líder = tiene personas a cargo, resto = colaborador.
+  admins = ['Natalia Rodríguez Aguiar', 'Alejandra Bernasconi'];
+
+  usuarios = {
+    'Sofía Depascual': { initials: 'SD', puesto: 'Customer Manager', area: 'Customer' },
+    'Nicolás Barrena': { initials: 'NB', puesto: 'Sales Manager', area: 'Sales' },
+    'Alejandra Bernasconi': { initials: 'AB', puesto: 'People Success Manager', area: 'People Success' },
+    'Natalia Rodríguez Aguiar': { initials: 'NR', puesto: 'Especialista en Cultura', area: 'People Success' },
+    'Rodrigo Gastón Blaya': { initials: 'RB', puesto: 'Customer Success', area: 'Customer' },
+  };
+
+  equipos = {
+    'Sofía Depascual': [
+      ['Luciana Diosque', 'Support Lead', 'LD'],
+      ['Denise Paruzzo', 'Onboarding Specialist', 'DP'],
+      ['Jesica Miranda', 'Onboarding Specialist', 'JM'],
+      ['Laura Estefanía Izurieta', 'Onboarding Specialist', 'LI'],
+      ['Rodrigo Gastón Blaya', 'Customer Success', 'RB'],
+    ],
+    'Nicolás Barrena': [
+      ['Hernán Álvarez', 'Account Executive', 'HA'],
+      ['Juan Martín Romagnoli', 'Account Executive', 'JR'],
+      ['Santiago Dastugue Rodríguez', 'Account Executive', 'SD'],
+      ['Romina Andrea Sánchez', 'Partner Manager', 'RS'],
+      ['Facundo López Paradiso', 'SDR', 'FL'],
+      ['Lautaro Pino', 'SDR', 'LP'],
+      ['Óscar Gamboa', 'SDR', 'OG'],
+      ['Andrea Zamudio', 'Sales', 'AZ'],
+      ['Azucena Fabián', 'Sales', 'AF'],
+      ['Roberto Sánchez Garduño', 'Sales', 'RG'],
+    ],
+    'Alejandra Bernasconi': [
+      ['Natalia Rodríguez Aguiar', 'Especialista en Cultura', 'NR'],
+    ],
+  };
+
+  patrones = [
+    [
+      ['Product News: Roadmap Postventa Jul26', 'Aprobado', 'success', '4', '5', '18/07/2026', '4'],
+      ['Curso Interno: Tablero de Ventas', 'Aprobado', 'success', '3', '4', '09/07/2026', '3'],
+    ],
+    [
+      ['Curso Interno: CAPI Meta', 'Vencido', 'error', '—', '—', '—', '—'],
+      ['Curso Interno: Tablero de Ventas', 'Aprobado', 'success', '2', '4', '11/07/2026', '4'],
+    ],
+    [
+      ['Product News: Roadmap Postventa Jul26', 'En curso', 'warning', '3', '—', '—', '—'],
+      ['Del clic a la venta', 'Aprobado', 'success', '3', '5', '22/06/2026', '5'],
+      ['Manejo de objeciones', 'No iniciado', 'default', '—', '—', '—', '—'],
+    ],
+    [
+      ['Curso Interno: Tablero de Ventas', 'Aprobado', 'success', '4', '5', '30/06/2026', '4'],
+      ['Manejo de objeciones', 'En curso', 'warning', '3', '—', '—', '—'],
+    ],
+  ];
+
+  get screen() { return this.state.screen || this.props.pantallaInicial || 'login'; }
+  get user() { return this.state.user || this.props.usuario || 'Sofía Depascual'; }
+  get role() {
+    const u = this.user;
+    if (this.admins.indexOf(u) >= 0) return 'RRHH / Admin';
+    return this.equipos[u] ? 'Líder de área' : 'Colaborador';
+  }
+  get equipoRaw() {
+    const t = this.equipos[this.user] || [];
+    return t.map((p, i) => [p[0], p[1], p[2], this.patrones[i % this.patrones.length]]);
+  }
+
+  go = (s) => this.setState({ screen: s });
+
+  navFor(role) {
+    const s = this.screen;
+    const base = [
+      { icon: 'grid-2', label: 'Catálogo', key: 'catalogo' },
+      { icon: 'chart-line', label: 'Mi progreso', key: 'progreso' },
+    ];
+    if (this.equipos[this.user]) base.push({ icon: 'users', label: 'Mi equipo', key: 'lider' });
+    if (role === 'RRHH / Admin') base.push({ icon: 'sliders', label: 'Panel admin', key: 'admin' });
+    return base.map(n => ({
+      ...n,
+      state: (s === n.key || (s === 'detalle' && n.key === 'catalogo')) ? 'selected' : 'default',
+      go: () => this.go(n.key),
+    }));
+  }
+
+  titles = {
+    catalogo: ['Capacitaciones', 'Catálogo'],
+    detalle: ['Capacitaciones · Catálogo', 'Curso Interno: CAPI Meta'],
+    progreso: ['Capacitaciones', 'Mi progreso'],
+    lider: ['Capacitaciones', 'Mi equipo a cargo'],
+    admin: ['Capacitaciones · People Success', 'Panel de administración'],
+  };
+
+  obligatorios = [
+    { nombre: 'Curso Interno: CAPI Meta', cat: 'Comercial', area: 'Marketing', duracion: '45 min', estado: 'Obligatorio — pendiente', chipType: 'error', chipIcon: 'circle-exclamation', pct: '0%', vence: '28/08/2026', cta: 'Empezar' },
+    { nombre: 'Product News: Roadmap Postventa Jul26', cat: 'Producto', area: 'Customer', duracion: '20 min', estado: 'Obligatorio — en curso', chipType: 'warning', chipIcon: 'clock', pct: '60%', vence: '05/09/2026', cta: 'Continuar' },
+  ];
+
+  catalogo = [
+    { nombre: 'Curso Interno: Tablero de Ventas', cat: 'Negocio', area: 'Sales', duracion: '35 min', resumen: 'Cómo leer el tablero, qué mide cada indicador y de dónde sale el dato.', estado: 'Obligatorio — aprobado', chipType: 'success', chipIcon: 'circle-check', cta: 'Ver certificado', glyph: '\uf0ce' },
+    { nombre: 'Del clic a la venta', cat: 'Comercial', area: 'Sales', duracion: '50 min', resumen: 'El recorrido completo del lead: del formulario web al cierre en el concesionario.', estado: 'Opcional — disponible', chipType: 'default', chipIcon: 'circle-info', cta: 'Tomar curso', glyph: '\uf140' },
+    { nombre: 'Manejo de objeciones', cat: 'Soft Skills', area: 'Sales', duracion: '40 min', resumen: 'Objeciones típicas de precio, financiación y entrega, con respuestas practicadas.', estado: 'Opcional — disponible', chipType: 'default', chipIcon: 'circle-info', cta: 'Tomar curso', glyph: '\uf0e0' },
+    { nombre: 'Inducción Tecnom', cat: 'Negocio', area: 'General', duracion: '30 min', resumen: 'Quiénes somos, cómo trabajamos y los cuatro valores de Tecnom.', estado: 'Opcional — aprobado', chipType: 'success', chipIcon: 'circle-check', cta: 'Repasar', glyph: '\uf1ad' },
+    { nombre: 'Comprobantes y remitos', cat: 'Negocio', area: 'Administration & Finance', duracion: '45 min', resumen: 'Emisión, circuito de autorización y errores más frecuentes.', estado: 'Opcional — disponible', chipType: 'default', chipIcon: 'circle-info', cta: 'Tomar curso', glyph: '\uf543' },
+    { nombre: 'Seguridad de la información', cat: 'Producto / Ingeniería', area: 'General', duracion: '25 min', resumen: 'Contraseñas, phishing y manejo de datos de clientes.', estado: 'Opcional — disponible', chipType: 'default', chipIcon: 'circle-info', cta: 'Tomar curso', glyph: '\uf023' },
+  ];
+
+  modulos = [
+    { n: '1', titulo: 'Autoevaluación previa', detalle: 'Qué creés que sabés hoy sobre CAPI — escala 1 a 5', duracion: '5 min' },
+    { n: '2', titulo: 'Qué es CAPI y por qué lo usamos', detalle: 'Eventos del servidor vs. píxel del navegador', duracion: '12 min' },
+    { n: '3', titulo: 'Los eventos de Tecnom', detalle: 'Lead, cotización, visita al concesionario, venta', duracion: '15 min' },
+    { n: '4', titulo: 'Leer el impacto y validar', detalle: 'Calidad de leads y validación de conocimiento final', duracion: '13 min' },
+  ];
+
+  posCurso = [
+    { texto: 'La nota final queda registrada en el Sheet consolidado, con el umbral de 80%.' },
+    { texto: 'A los 30 días, tu líder evalúa la transferencia a la tarea en escala 1-5.' },
+    { texto: 'El estado del curso pasa a "Aprobado" en tu progreso y en la vista de tu líder.' },
+  ];
+
+  misCursos = [
+    { nombre: 'Curso Interno: CAPI Meta', tipo: 'Obligatorio', estado: 'No iniciado', chipType: 'error', autoeval: '—', nota: '—', fecha: '—', transfer: '—' },
+    { nombre: 'Product News: Roadmap Postventa Jul26', tipo: 'Obligatorio', estado: 'En curso', chipType: 'warning', autoeval: '3', nota: '—', fecha: '—', transfer: '—' },
+    { nombre: 'Curso Interno: Tablero de Ventas', tipo: 'Obligatorio', estado: 'Aprobado', chipType: 'success', autoeval: '2', nota: '5', fecha: '14/07/2026', transfer: '4' },
+    { nombre: 'Inducción Tecnom', tipo: 'Opcional', estado: 'Aprobado', chipType: 'success', autoeval: '3', nota: '5', fecha: '02/03/2026', transfer: '5' },
+    { nombre: 'Del clic a la venta', tipo: 'Opcional', estado: 'Aprobado', chipType: 'success', autoeval: '4', nota: '4', fecha: '19/05/2026', transfer: '4' },
+    { nombre: 'Comprobantes y remitos', tipo: 'Opcional', estado: 'Desaprobado', chipType: 'default', autoeval: '4', nota: '2', fecha: '28/04/2026', transfer: '—' },
+  ];
+
+  asignacionesLider = [
+    { curso: 'Manejo de objeciones', meta: '3 personas · vence 12/09/2026', estado: 'Obligatorio', chipType: 'error' },
+    { curso: 'Del clic a la venta', meta: '5 personas · sin fecha límite', estado: 'Sugerido', chipType: 'default' },
+    { curso: 'Curso Interno: Tablero de Ventas', meta: '7 personas · vence 15/07/2026', estado: 'Completado', chipType: 'success' },
+  ];
+
+  categoriasBase = ['Comercial', 'Negocio', 'Producto', 'Producto / Ingeniería', 'Soft Skills'];
+
+  avanceCategorias = [
+    { cat: 'Comercial', detalle: '42 tomaron · 78% aprobación' },
+    { cat: 'Negocio', detalle: '51 tomaron · 86% aprobación' },
+    { cat: 'Producto', detalle: '20 tomaron · 80% aprobación' },
+    { cat: 'Producto / Ingeniería', detalle: '17 tomaron · 71% aprobación' },
+    { cat: 'Soft Skills', detalle: '14 tomaron · 57% aprobación' },
+  ];
+
+  metricas = {
+    'Todos los cursos': { alcanzados: '48', alcanzadosSub: 'de 57 con al menos 1 curso', aprobados: '39', aprobadosSub: '83% de los finalizados', vencidos: '4', puntaje: '4,2', transferencia: '4,1',
+      areas: [['Sales', '9 de 11 · 82%', '82%'], ['Customer', '7 de 9 · 78%', '78%'], ['Marketing', '3 de 4 · 75%', '75%'], ['Producto', '6 de 11 · 55%', '55%'], ['Ingeniería', '8 de 17 · 47%', '47%']] },
+    'Curso Interno: CAPI Meta': { alcanzados: '11', alcanzadosSub: 'personas asignadas', aprobados: '4', aprobadosSub: '36% de los asignados', vencidos: '3', puntaje: '3,9', transferencia: '3,8',
+      areas: [['Marketing', '3 de 4 · 75%', '75%'], ['Sales', '1 de 5 · 20%', '20%'], ['Customer', '0 de 2 · 0%', '0%']] },
+    'Product News: Roadmap Postventa Jul26': { alcanzados: '20', alcanzadosSub: 'personas asignadas', aprobados: '16', aprobadosSub: '80% de los asignados', vencidos: '1', puntaje: '4,4', transferencia: '4,3',
+      areas: [['Customer', '6 de 7 · 86%', '86%'], ['Producto', '7 de 9 · 78%', '78%'], ['Sales', '3 de 4 · 75%', '75%']] },
+    'Curso Interno: Tablero de Ventas': { alcanzados: '34', alcanzadosSub: 'personas asignadas', aprobados: '28', aprobadosSub: '82% de los asignados', vencidos: '0', puntaje: '4,2', transferencia: '4,0',
+      areas: [['Marketing', '4 de 4 · 100%', '100%'], ['Sales', '10 de 11 · 91%', '91%'], ['Customer', '8 de 9 · 89%', '89%'], ['Administration & Finance', '3 de 3 · 100%', '100%'], ['Producto', '3 de 7 · 43%', '43%']] },
+    'Del clic a la venta': { alcanzados: '31', alcanzadosSub: 'personas que lo tomaron', aprobados: '26', aprobadosSub: '84% de los que lo tomaron', vencidos: '0', puntaje: '4,3', transferencia: '4,2',
+      areas: [['Sales', '11 de 11 · 100%', '100%'], ['Customer', '9 de 9 · 100%', '100%'], ['Marketing', '3 de 4 · 75%', '75%']] },
+    'Manejo de objeciones': { alcanzados: '14', alcanzadosSub: 'personas que lo tomaron', aprobados: '8', aprobadosSub: '57% de los que lo tomaron', vencidos: '0', puntaje: '3,7', transferencia: '3,9',
+      areas: [['Sales', '6 de 11 · 55%', '55%'], ['Customer', '2 de 9 · 22%', '22%']] },
+  };
+
+  altaSugeridosRaw = [
+    ['Área Marketing', '4 personas · Marketing Manager, Content Analyst, Digital Designer, Community Manager', 'Sugerido', 'primary'],
+    ['Área Sales', '11 personas · Account Executives, SDR, Partner Manager', 'Sugerido', 'primary'],
+    ['Nicolle Alcocer Pinzas', 'Marketing Manager · Marketing', 'Sugerido', 'primary'],
+    ['Camila Ferrer', 'Content Analyst · Marketing', 'Sugerido', 'primary'],
+    ['Sofía Depascual', 'Customer Manager · Customer', 'Agregada a mano', 'default'],
+  ];
+
+  etiquetasCurso = {
+    'Curso Interno: CAPI Meta': 'Performance marketing',
+    'Product News: Roadmap Postventa Jul26': 'Producto',
+    'Curso Interno: Tablero de Ventas': 'Datos y reporting',
+    'Del clic a la venta': 'Ciclo comercial',
+    'Manejo de objeciones': 'Negociación',
+    'Comprobantes y remitos': 'Administración',
+    'Inducción Tecnom': 'Cultura Tecnom',
+    'Seguridad de la información': 'Seguridad',
+  };
+
+  sugerencias = [
+    { curso: 'Manejo de objeciones', motivo: 'Sugerido para el área Sales — 11 personas entre Account Executives y SDR.', personas: '11 personas' },
+    { curso: 'Product News: Roadmap Postventa Jul26', motivo: 'Sugerido para Customer y Producto — el contenido refiere a su operación diaria.', personas: '20 personas' },
+    { curso: 'Seguridad de la información', motivo: 'Sugerido para toda la empresa — contenido transversal, sin fecha límite.', personas: '57 personas' },
+  ];
+
+  publicados = [
+    { nombre: 'Curso Interno: CAPI Meta', meta: 'Marketing · 45 min · obligatorio' },
+    { nombre: 'Product News: Roadmap Postventa Jul26', meta: 'Customer · 20 min · obligatorio' },
+    { nombre: 'Curso Interno: Tablero de Ventas', meta: 'Sales · 35 min · obligatorio' },
+    { nombre: 'Del clic a la venta', meta: 'Sales · 50 min · opcional' },
+    { nombre: 'Comprobantes y remitos', meta: 'Administration & Finance · 45 min · opcional' },
+  ];
+
+  destinatarios = [
+    { label: 'Área Sales (11)' }, { label: 'Área Customer (9)' },
+    { label: 'Luciana Diosque' }, { label: 'Rodrigo Gastón Blaya' },
+  ];
+
+  avanceAreas = [
+    { area: 'Sales', detalle: '9 de 11 · 82%', pct: '82%' },
+    { area: 'Customer', detalle: '7 de 9 · 78%', pct: '78%' },
+    { area: 'Marketing', detalle: '3 de 4 · 75%', pct: '75%' },
+    { area: 'Producto', detalle: '6 de 11 · 55%', pct: '55%' },
+    { area: 'Ingeniería', detalle: '8 de 17 · 47%', pct: '47%' },
+  ];
+
+  avanceCursos = [
+    { nombre: 'Curso Interno: CAPI Meta', meta: '11 asignados · 4 aprobados', pct: '36%' },
+    { nombre: 'Product News: Roadmap Postventa Jul26', meta: '20 asignados · 16 aprobados', pct: '80%' },
+    { nombre: 'Curso Interno: Tablero de Ventas', meta: '34 asignados · 28 aprobados', pct: '82%' },
+    { nombre: 'Del clic a la venta', meta: '31 tomaron · 26 aprobados', pct: '85%' },
+  ];
+
+  renderVals() {
+    const s = this.screen;
+    const [crumb, pageTitle] = this.titles[s] || ['Capacitaciones', 'Portal de capacitaciones'];
+    const openDetalle = () => this.go('detalle');
+    const sel = this.state.sel || {};
+    const miEquipo = this.equipoRaw.map(([persona, puesto, initials, cursos]) => {
+      const aprobados = cursos.filter(c => c[1] === 'Aprobado').length;
+      return {
+        persona, puesto, initials,
+        checked: !!sel[persona],
+        resumen: aprobados + ' de ' + cursos.length + ' aprobados',
+        toggle: () => this.setState(st => ({ sel: { ...(st.sel || {}), [persona]: !(st.sel || {})[persona] } })),
+      };
+    });
+    const seleccionadas = miEquipo.filter(p => p.checked);
+    const filtroPersona = this.state.filtroPersona || '';
+    const categorias = this.categoriasBase.concat(this.state.categoriasExtra || []);
+    const filtroCat = this.state.filtroCat || '';
+    const catalogoFiltrado = (!filtroCat || filtroCat === 'Todas')
+      ? this.catalogo
+      : this.catalogo.filter(c => c.cat === filtroCat);
+    const puntajes = this.misCursos.map(c => parseInt(c.nota, 10)).filter(n => !isNaN(n));
+    const puntajePromedio = puntajes.length
+      ? String((puntajes.reduce((a, b) => a + b, 0) / puntajes.length).toFixed(1)).replace('.', ',')
+      : '—';
+    const fc = this.state.filtroCurso || 'Todos los cursos';
+    const met = this.metricas[fc] || this.metricas['Todos los cursos'];
+    const origen = this.state.origenSolicitud || 'Proveedor interno (un tecnomer)';
+    const altaSel = this.state.altaSel || {};
+    const altaSugeridos = this.altaSugeridosRaw.map(([nombre, detalle, origenLbl, chipType]) => ({
+      nombre, detalle, origen: origenLbl, chipType,
+      checked: altaSel[nombre] !== undefined ? altaSel[nombre] : origenLbl === 'Sugerido',
+      toggle: () => this.setState(st => {
+        const prev = st.altaSel || {};
+        const actual = prev[nombre] !== undefined ? prev[nombre] : origenLbl === 'Sugerido';
+        return { altaSel: { ...prev, [nombre]: !actual } };
+      }),
+    }));
+    const insights = this.equipoRaw.map(([persona, puesto, initials, cursos]) => {
+      const aprob = cursos.filter(c => c[1] === 'Aprobado');
+      const abiertos = cursos.filter(c => c[1] === 'En curso' || c[1] === 'No iniciado');
+      const transfers = aprob.map(c => parseInt(c[6], 10)).filter(n => !isNaN(n));
+      const prom = transfers.length ? (transfers.reduce((a, b) => a + b, 0) / transfers.length) : null;
+      let texto;
+      if (!aprob.length) texto = 'Todavía no completó ningún curso. Conviene acompañar el arranque por lo obligatorio.';
+      else if (prom !== null && prom >= 4) texto = 'Lleva a la práctica lo que aprende: transferencia promedio ' + String(prom.toFixed(1)).replace('.', ',') + ' de 5. Buen perfil para acompañar a otras personas en estos temas.';
+      else if (prom !== null) texto = 'Transferencia promedio ' + String(prom.toFixed(1)).replace('.', ',') + ' de 5. Vale revisar en la próxima 1:1 cómo aplicar lo aprendido al día a día.';
+      else texto = 'Aprobó cursos pero todavía no tiene evaluación de transferencia a los 30 días.';
+      return {
+        persona, puesto, initials,
+        fortalezas: aprob.length ? aprob.map(c => ({ label: this.etiquetasCurso[c[0]] || c[0] })) : [{ label: 'Sin cursos aprobados aún' }],
+        intereses: abiertos.length ? abiertos.map(c => ({ label: this.etiquetasCurso[c[0]] || c[0] })) : [{ label: 'Nada pendiente' }],
+        texto,
+      };
+    });
+    const vencidos = [];
+    this.equipoRaw.forEach(([persona, , , cursos]) => {
+      cursos.forEach(c => { if (c[1] === 'Vencido') vencidos.push({ persona, curso: c[0] }); });
+    });
+    const equipo = [];
+    this.equipoRaw.forEach(([persona, puesto, initials, cursos]) => {
+      if (filtroPersona && filtroPersona !== 'Todos' && filtroPersona !== persona) return;
+      cursos.forEach((c, i) => equipo.push({
+        persona, puesto, initials, first: i === 0,
+        curso: c[0], estado: c[1], chipType: c[2],
+        autoeval: c[3], nota: c[4], fecha: c[5], transfer: c[6],
+      }));
+    });
+    return {
+      isLogin: s === 'login',
+      isApp: s !== 'login',
+      isCatalogo: s === 'catalogo',
+      isDetalle: s === 'detalle',
+      isProgreso: s === 'progreso',
+      isLider: s === 'lider',
+      miEquipo,
+      seleccionResumen: seleccionadas.length === 0 ? 'Todavía no seleccionaste a nadie' : seleccionadas.length + (seleccionadas.length === 1 ? ' persona seleccionada' : ' personas seleccionadas'),
+      toggleTodosLabel: seleccionadas.length === this.equipoRaw.length ? 'Deseleccionar todos' : 'Seleccionar todos',
+      toggleTodos: () => {
+        const todos = seleccionadas.length === this.equipoRaw.length;
+        const sel = {};
+        if (!todos) this.equipoRaw.forEach(([p]) => { sel[p] = true; });
+        this.setState({ sel });
+      },
+      limpiarSeleccion: () => this.setState({ sel: {} }),
+      asignacionesLider: this.asignacionesLider,
+      isAdmin: s === 'admin',
+      isAdminAlta: this.state.adminTab === 'alta',
+      isAdminAsignacion: this.state.adminTab === 'asignacion',
+      isAdminConsolidado: this.state.adminTab === 'consolidado',
+      adminTab: this.state.adminTab,
+      adminTabs: [
+        { value: 'alta', label: 'Catálogo y alta de cursos', icon: 'grid-2' },
+        { value: 'asignacion', label: 'Asignaciones', icon: 'users', count: 3 },
+        { value: 'consolidado', label: 'Vista consolidada', icon: 'chart-line' },
+      ],
+      setAdminTab: (v) => this.setState({ adminTab: v }),
+      crumb, pageTitle,
+      role: this.role,
+      userName: this.user,
+      userInitials: (this.usuarios[this.user] || {}).initials || '',
+      userPuesto: (this.usuarios[this.user] || {}).puesto || '',
+      userOptions: Object.keys(this.usuarios),
+      setUser: (v) => this.setState({ user: v, screen: 'catalogo', filtroPersona: '', sel: {} }),
+      navItems: this.navFor(this.role),
+      login: () => this.go('catalogo'),
+      logout: () => this.go('login'),
+      goCatalogo: () => this.go('catalogo'),
+      goProgreso: () => this.go('progreso'),
+      hayObligatorios: (this.props.destacarObligatorios ?? true) && s === 'catalogo',
+      obligatorios: this.obligatorios.map(c => ({ ...c, open: openDetalle })),
+      catalogo: catalogoFiltrado.map(c => ({ ...c, open: openDetalle })),
+      catalogoResumen: catalogoFiltrado.length + (catalogoFiltrado.length === 1 ? ' disponible' : ' disponibles'),
+      filtroCat,
+      catOptions: ['Todas'].concat(categorias),
+      setFiltroCat: (v) => this.setState({ filtroCat: v }),
+      categorias,
+      nuevaCat: this.state.nuevaCat || '',
+      nuevaCatAbierta: !!this.state.nuevaCatAbierta,
+      nuevaCatLabel: this.state.nuevaCatAbierta ? 'Cancelar' : 'Crear otra área de conocimiento',
+      nuevaCatIcon: this.state.nuevaCatAbierta ? 'xmark' : 'plus',
+      toggleNuevaCat: () => this.setState({ nuevaCatAbierta: !this.state.nuevaCatAbierta }),
+      setNuevaCat: (e) => this.setState({ nuevaCat: e.target.value }),
+      crearCat: () => {
+        const v = (this.state.nuevaCat || '').trim();
+        if (!v) return;
+        this.setState({ categoriasExtra: (this.state.categoriasExtra || []).concat([v]), nuevaCat: '', nuevaCatAbierta: false });
+      },
+      avanceCategorias: this.avanceCategorias,
+      puntajePromedio,
+      misCursos: this.misCursos.map(c => ({ ...c, open: openDetalle })),
+      equipo,
+      teamCount: String((this.equipos[this.user] || []).length),
+      hayVencidos: vencidos.length > 0,
+      vencidosTitulo: vencidos.length === 1 ? '1 obligatorio vencido en tu equipo' : vencidos.length + ' obligatorios vencidos en tu equipo',
+      vencidosTexto: vencidos.map(v => v.persona + ' no completó "' + v.curso + '" antes de la fecha límite').join('. ') + '. Ya se envió el aviso a tu casilla y a people@tecnom.com.ar.',
+      filtroPersona,
+      personaOptions: ['Todos'].concat(this.equipoRaw.map(([p]) => p)),
+      setFiltroPersona: (v) => this.setState({ filtroPersona: v }),
+      modulos: this.modulos,
+      posCurso: this.posCurso,
+      sugerencias: this.sugerencias,
+      publicados: this.publicados,
+      destinatarios: this.destinatarios,
+      avanceAreas: this.avanceAreas,
+      escala: [
+        { label: '1 · Inicial' }, { label: '2 · Básico' }, { label: '3 · Intermedio' },
+        { label: '4 · Avanzado' }, { label: '5 · Experto' },
+      ],
+      filtroCurso: fc,
+      cursoMetricaOptions: Object.keys(this.metricas),
+      setFiltroCurso: (v) => this.setState({ filtroCurso: v }),
+      m: met,
+      metricaTitulo: fc === 'Todos los cursos' ? 'Vista consolidada de todos los cursos' : fc,
+      metricaSubtitulo: fc === 'Todos los cursos' ? 'Filtrá por curso para ver sus métricas individualizadas' : 'Métricas de este curso · alcanzados, aprobados, vencidos, puntaje y transferencia',
+      metricaAreas: met.areas.map(a => ({ area: a[0], detalle: a[1], pct: a[2] })),
+      insights,
+      solicitudAbierta: !!this.state.solicitudAbierta,
+      toggleSolicitud: () => this.setState({ solicitudAbierta: !this.state.solicitudAbierta }),
+      solicitudBtnLabel: this.state.solicitudAbierta ? 'Cerrar el pedido' : 'Solicitar una capacitación',
+      solicitudBtnKind: this.state.solicitudAbierta ? 'text' : 'filled',
+      solicitudBtnIcon: this.state.solicitudAbierta ? 'xmark' : 'plus',
+      origenSolicitud: origen,
+      origenOptions: ['Proveedor interno (un tecnomer)', 'Proveedor externo'],
+      setOrigenSolicitud: (v) => this.setState({ origenSolicitud: v }),
+      esInterno: origen === 'Proveedor interno (un tecnomer)',
+      esExterno: origen === 'Proveedor externo',
+      tecnomerOptions: ['Nicolle Alcocer Pinzas — Marketing Manager', 'Nicolás Barrena — Sales Manager', 'Marina Ferreira — Product Lead', 'Luciana Diosque — Support Lead', 'Ricardo Rafael Villalba — Head of Innovation', 'Marco Nicolás Gobbi — CTO'],
+      altaSugeridos,
+      altaResumen: altaSugeridos.filter(p => p.checked).length + ' destinatarios',
+      agregarOptions: ['Área Customer (9)', 'Área Producto (11)', 'Área Ingeniería (17)', 'Luciana Diosque', 'Rodrigo Gastón Blaya', 'Agustín Pablo Monti', 'Romina Andrea Sánchez'],
+      agregarPersona: () => {},
+      avanceCursos: this.avanceCursos.map(c => ({ ...c, filtrar: () => this.setState({ filtroCurso: this.metricas[c.nombre] ? c.nombre : 'Todos los cursos' }) })),
+      areaOptions: ['General', 'Sales', 'Customer', 'Marketing', 'Producto', 'Ingeniería', 'Administration & Finance', 'People Success'],
+      estadoOptions: ['No iniciado', 'En curso', 'Aprobado', 'Desaprobado', 'Vencido'],
+      cursoOptions: ['Curso Interno: CAPI Meta', 'Product News: Roadmap Postventa Jul26', 'Curso Interno: Tablero de Ventas', 'Del clic a la venta', 'Manejo de objeciones'],
+      alcanceOptions: ['Por área', 'Por puesto', 'Personas puntuales'],
+    };
+  }
+}
+</script>
+</body>
+</html>

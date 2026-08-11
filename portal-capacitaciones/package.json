@@ -1,0 +1,30 @@
+{
+  "name": "portal-capacitaciones-tecnom",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Portal de Capacitaciones Internas — Tecnom. Fase 1: login + derivación de rol contra Factorial.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "next": "14.2.35",
+    "next-auth": "^4.24.7",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.2",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "eslint": "^8.57.0",
+    "eslint-config-next": "14.2.35",
+    "typescript": "^5.4.5",
+    "vitest": "^4.1.10"
+  }
+}
